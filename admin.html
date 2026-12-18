@@ -60,6 +60,80 @@ body{background-image:radial-gradient(ellipse at 82% 4%,#49364f 0,transparent 31
 .entry{transition:padding .2s}
 .entry:hover{padding-left:7px}
 @media(max-width:600px){.welcome:after{right:2%;top:5px;font-size:48px}.stat:after{width:55px;height:55px}}
+
+/* CHANDAN CREATOR STUDIO — matching literary workspace */
+:root{--night:#28212c;--panel:#fbf8f2;--plum:#c6a184;--muted:#b9adb5;--ink:#302633;--line:#e5d9cf}
+body{background:#28212c;color:#f8f1e8;background-image:radial-gradient(ellipse at 90% 0%,#493746 0,transparent 38%)}
+.shell{grid-template-columns:252px minmax(0,1fr)}
+.side{background:#211b25;border-right:1px solid #c6a18435;padding:30px 22px}
+.seal{border:1px solid #c6a184;border-radius:2px;color:#c6a184;background:transparent}
+.brand b{letter-spacing:2px}
+.brand small{color:#c6a184;letter-spacing:2.8px}
+.side-label{color:#a88d82}
+.navitem{border-radius:2px;color:#d3c6cb;padding:14px}
+.navitem.active{background:#c6a18418;border:1px solid #c6a18455;color:#f8eee5}
+.navitem:hover{background:#ffffff0b}
+.main{max-width:1500px;padding:34px clamp(18px,4vw,64px) 55px}
+.top{border-bottom-color:#ffffff22}
+.crumb{color:#c8b7bc;letter-spacing:2px}
+.top a{color:#d5b99f}
+.welcome{padding:58px 0 32px}
+.over{color:#c6a184;letter-spacing:3.5px}
+.welcome h1{font-size:clamp(38px,5vw,58px);letter-spacing:-1.6px;color:#fbf5ed}
+.welcome p{color:#c8bbc0;font-size:14px}
+.cards{gap:15px;margin:12px 0 28px}
+.stat{border-radius:2px;border:1px solid #c6a18440;background:linear-gradient(135deg,#ffffff0d,#ffffff04);padding:22px}
+.stat small{color:#c6a184;letter-spacing:1.6px}
+.stat strong{font-size:38px;color:#f8eee5}
+.content{gap:18px;grid-template-columns:minmax(280px,.85fr) minmax(320px,1.15fr)}
+.panel{border-radius:2px;background:#fbf8f2;border:1px solid #e4d8ce;box-shadow:0 18px 45px #0002;padding:27px}
+.panel h2{font-size:25px;color:#302633}
+.panel p{font-size:12px;color:#82747f}
+.fieldlabel{color:#806b78;letter-spacing:1.5px}
+.field{border-radius:2px;border:1px solid #e0d5ca;background:#fffdfa;color:#302633;padding:13px}
+.field:focus{border-color:#a98265;box-shadow:0 0 0 3px #a982651c}
+.btn{border-radius:2px;background:#302633;color:#fff8ef;letter-spacing:1.2px}
+.btn.secondary{background:#e9dfd7;color:#403344}
+.btn.danger{background:#f3e5e0;color:#8d4840}
+.entry{border-bottom-color:#e9e0d7}
+.entry h3{color:#70533f}
+.entry p{color:#514651;font-family:'Noto Serif Devanagari','Playfair Display',serif;line-height:1.9}
+.pill{border-radius:2px;background:#eee4da;color:#765843}
+.entryactions button{border-radius:2px}
+.empty{background:#f7f1e9;color:#81747d;border:1px dashed #d7c6b6}
+.loginwrap{max-width:470px;margin:8vh auto;padding:0 16px}
+.loginwrap .panel{padding:38px;border-radius:2px;background:#fbf8f2;box-shadow:0 25px 80px #0005}
+.loginwrap .over{color:#987257}
+.loginwrap h2{font-size:30px}
+.loginwrap .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.notice{color:#847782}
+.foot{color:#b8a8b1}
+@media(max-width:850px){.content{grid-template-columns:1fr}}
+@media(max-width:600px){
+.shell{display:flex;flex-direction:column}
+.side{display:flex;flex-direction:row;align-items:center;gap:8px;padding:12px 14px;border-right:0;border-bottom:1px solid #c6a18435;overflow-x:auto}
+.side .brand{padding:0 12px 0 0;flex:0 0 auto;border-right:1px solid #ffffff22}
+.side .seal{width:34px;height:34px;font-size:19px}
+.side .brand b{font-size:12px}
+.side .brand small{font-size:6px;letter-spacing:1.5px}
+.side-label,.sidebottom{display:none}
+.navitem{white-space:nowrap;padding:10px 9px;font-size:10px}
+.main{padding:18px 14px 30px}
+.welcome{padding:34px 0 22px}
+.welcome:after{font-size:48px;right:0;top:0}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stat{padding:13px 10px}
+.stat small{font-size:8px;letter-spacing:.8px}
+.stat strong{font-size:27px}
+.content{gap:13px}
+.panel{padding:20px}
+.loginwrap{margin:35px auto}
+.loginwrap .panel{padding:26px}
+.top{align-items:center}
+.top .btn{padding:9px 11px}
+.foot{flex-direction:column}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>

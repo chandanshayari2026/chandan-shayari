@@ -289,6 +289,26 @@ header{background:rgba(250,247,241,.94);backdrop-filter:blur(18px)}
 .search:focus,.field:focus{outline:3px solid rgba(118,82,143,.12);border-color:#9878a8}
 .btn:focus-visible,.chip:focus-visible,.iconbtn:focus-visible,a:focus-visible{outline:3px solid #b99ac7;outline-offset:3px}
 @media(max-width:760px){.hero{min-height:450px}.hero h1{font-size:clamp(46px,10vw,66px)}.section{padding-top:54px;padding-bottom:68px}}
+
+/* New aesthetic details — the Chandan reading experience */
+.hero{isolation:isolate}
+.hero .wrap:after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:linear-gradient(transparent,#cbb5d1 20%,#cbb5d1 80%,transparent);opacity:.32}
+.hero-note{display:flex;align-items:center;gap:15px;margin-top:24px;color:#d9c4dc;font-size:9px;letter-spacing:3px;font-weight:700}
+.hero-note i{font-style:normal;color:#b995c4;font-size:13px}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:44px;color:#c9b9cd;font-size:8px;letter-spacing:2.5px}
+.scroll-cue span{display:block;width:34px;height:1px;background:#b99ac4}
+.sectionhead{position:relative}
+.sectionhead:after{content:"";width:48px;height:1px;background:#b99ac4;position:absolute;right:0;top:-17px}
+.poem{isolation:isolate}
+.poem:after{content:"✧";display:block;position:absolute;right:18px;bottom:55px;font-size:13px;color:#b99ac455}
+.poem:hover:after{color:#9877a5;transform:rotate(25deg);transition:transform .3s}
+.quote-band{position:relative}
+.quote-band .wrap{position:relative}
+.quote-band .wrap:before{content:"❧";position:absolute;left:-30px;top:-25px;font:38px Georgia;color:#a88bb0;opacity:.45}
+.aboutbox{isolation:isolate}
+.aboutbox:after{content:"";position:absolute;inset:12px;border:1px solid #ffffffa0;pointer-events:none}
+footer .foot span:first-child:before{content:"✦";margin-right:10px;color:#c9a9d1}
+@media(max-width:600px){.hero-note{gap:9px;font-size:8px;letter-spacing:2px}.scroll-cue{margin-top:32px}.sectionhead:after{display:none}.quote-band .wrap:before{left:0;top:-32px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>
@@ -300,7 +320,7 @@ header{background:rgba(250,247,241,.94);backdrop-filter:blur(18px)}
 </div></header>
 </div>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">Dil ki baat, alfaazon ke saath</div><h1>Jo dil keh na paaye,<br><em>woh alfaaz ban jaayein.</em></h1><p>Har ehsaas ki apni ek kahaani hoti hai. Yahan milegi woh shayari, jo seedha dil ko chhoo jaaye.</p><button class="btn" onclick="document.querySelector('#shayari').scrollIntoView({behavior:'smooth'})">SHAYARI PADHEIN &nbsp; ↓</button><div class="ornament">✦</div></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">Dil ki baat, alfaazon ke saath</div><h1>Jo dil keh na paaye,<br><em>woh alfaaz ban jaayein.</em></h1><p>Har ehsaas ki apni ek kahaani hoti hai. Yahan milegi woh shayari, jo seedha dil ko chhoo jaaye.</p><button class="btn" onclick="document.querySelector('#shayari').scrollIntoView({behavior:'smooth'})">SHAYARI PADHEIN &nbsp; ↓</button><div class="ornament">✦</div><div class="hero-note"><span>POETRY</span><i>✧</i><span>JAZBAAT</span><i>✧</i><span>EHSAAS</span></div><div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div></div></section>
 <section class="section wrap" id="shayari"><div class="sectionhead"><div><div class="eyebrow">Hamari Mehfil</div><h2>Dil se nikle alfaaz</h2><div class="muted" style="font-size:12px">Har lafz mein ek ehsaas, har shayari mein ek kahaani.</div></div><span class="muted" id="count" style="font-size:11px">0 shayari</span></div>
 <div class="toolbar"><input id="search" class="search" placeholder="Apni pasand ki shayari dhoondhein..." aria-label="Search shayari"><div id="filters" style="display:flex;gap:7px;flex-wrap:wrap"><button class="chip active" data-cat="All">Sabhi</button><button class="chip" data-cat="Love">Pyaar</button><button class="chip" data-cat="Sad">Dard</button><button class="chip" data-cat="Life">Zindagi</button><button class="chip" data-cat="Friendship">Dosti</button><button class="chip" data-cat="Motivation">Hausla</button></div></div>
 <div class="grid" id="poems"><div class="empty"><strong>Yeh mehfil pehli shayari ka intezaar kar rahi hai.</strong>Jald hi yahan dil se likhe alfaaz judenge.</div></div>

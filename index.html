@@ -269,6 +269,26 @@ footer{background:#302438}
 .btn,.chip,.iconbtn{transition:all .22s ease}
 @media(max-width:600px){.hero{background:radial-gradient(ellipse at 95% 55%,#765783 0,transparent 48%),linear-gradient(115deg,#2b2031,#443149 65%,#35263d)}.hero h1{font-size:clamp(43px,11vw,58px)}.toolbar{display:flex;flex-direction:column;align-items:stretch}.search{width:100%}#filters{justify-content:flex-start}.sectionhead h2{font-size:32px}}
 
+
+/* Final polish — calm literary editorial */
+:root{--bg:#f7f3ed;--paper:#fffdf9;--ink:#292330;--muted:#786f7d;--gold:#76528f;--gold2:#a78ab8;--line:#e7dfe6}
+body{background:linear-gradient(180deg,#f8f4ee 0%,#fffdf9 48%,#f8f4ee 100%);color:#292330}
+header{background:rgba(250,247,241,.94);backdrop-filter:blur(18px)}
+.nav{max-width:1180px}
+.brandmark{box-shadow:0 8px 22px rgba(48,37,58,.16)}
+.hero{background:radial-gradient(ellipse at 50% 25%,#eee5ef 0%,#f8f3ed 54%,transparent 78%);min-height:540px}
+.hero h1{max-width:900px;margin-left:auto;margin-right:auto;text-wrap:balance}
+.hero p{max-width:520px}
+.sectionhead{align-items:center}
+.poem{background:linear-gradient(145deg,#fffefa,#fbf7f1);border-color:#e9e0e6;box-shadow:0 12px 32px rgba(48,37,58,.055)}
+.poem:hover{border-color:#cdbbd3;box-shadow:0 18px 38px rgba(48,37,58,.10)}
+.poem h3{color:#62466f}
+.quote-band{background:linear-gradient(110deg,#eee6ef,#faf6ef 52%,#eee6ef);border-color:#e6dce7}
+.quote-band p{max-width:760px;font-size:clamp(24px,3.4vw,36px);font-weight:500;letter-spacing:-.3px}
+.aboutbox{background:radial-gradient(circle at 50% 35%,#f0e6ef,#fffdf9 72%);border-color:#e6dce7}
+.search:focus,.field:focus{outline:3px solid rgba(118,82,143,.12);border-color:#9878a8}
+.btn:focus-visible,.chip:focus-visible,.iconbtn:focus-visible,a:focus-visible{outline:3px solid #b99ac7;outline-offset:3px}
+@media(max-width:760px){.hero{min-height:450px}.hero h1{font-size:clamp(46px,10vw,66px)}.section{padding-top:54px;padding-bottom:68px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>
@@ -285,7 +305,7 @@ footer{background:#302438}
 <div class="toolbar"><input id="search" class="search" placeholder="Apni pasand ki shayari dhoondhein..." aria-label="Search shayari"><div id="filters" style="display:flex;gap:7px;flex-wrap:wrap"><button class="chip active" data-cat="All">Sabhi</button><button class="chip" data-cat="Love">Pyaar</button><button class="chip" data-cat="Sad">Dard</button><button class="chip" data-cat="Life">Zindagi</button><button class="chip" data-cat="Friendship">Dosti</button><button class="chip" data-cat="Motivation">Hausla</button></div></div>
 <div class="grid" id="poems"><div class="empty"><strong>Yeh mehfil pehli shayari ka intezaar kar rahi hai.</strong>Jald hi yahan dil se likhe alfaaz judenge.</div></div>
 </section>
-<section class="quote-band"><div class="wrap"><p>“Kabhi khamoshi bhi bahut kuch keh jaati hai,<br>bas samajhne wala dil chahiye.”</p><small>KHAMOSHI KE BHI APNE ALFAAZ HOTE HAIN</small></div></section>
+<section class="quote-band"><div class="wrap"><p>Har ehsaas ke liye, alfaazon ki ek khoobsurat mehfil.</p><small>CHANDAN SHAYARI · DIL SE LIKHE ALFAAZ</small></div></section>
 <section class="section wrap" id="about"><div class="about"><div><div class="eyebrow">Chand Alfaaz Hamare</div><h2>Har dil ki ek kahaani hai.</h2><p>Chandan Shayari ek aisi jagah hai, jahan dil ke jazbaat ko alfaaz milte hain. Pyaar ho, dard ho, dosti ya zindagi — har ehsaas ko yahan apni jagah milti hai.</p><p class="muted">Ek chhoti si mehfil, un sabke liye jo lafzon mein apna dil dhoondhte hain.</p></div><div class="aboutbox"><div class="big">च</div><div class="eyebrow">CHANDAN SHAYARI</div><p>Dil se likha.<br>Aapke naam.</p></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> CHANDAN SHAYARI. Saare haq surakshit hain.</span><span>DIL SE · AAPKE LIYE ♥</span></div></footer>

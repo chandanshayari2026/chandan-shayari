@@ -17,12 +17,3 @@ export const account = new Account(client);
 export const tablesDB = new TablesDB(client);
 export { Query, ID, Permission, Role };
 
-client.ping()
-  .then(() => {
-    document.documentElement.dataset.appwriteConnection = "connected";
-    console.info("CHANDAN SHAYARI: Appwrite connection successful.");
-  })
-  .catch((error) => {
-    document.documentElement.dataset.appwriteConnection = "error";
-    console.error("CHANDAN SHAYARI: Appwrite connection failed.", error);
-  });

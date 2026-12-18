@@ -11,6 +11,38 @@
 *{box-sizing:border-box}body{margin:0;background:var(--night);color:#f9f3fa;font-family:'DM Sans',sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{padding:28px 22px;border-right:1px solid #ffffff18;background:#211925;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:5px 4px 34px}.seal{width:42px;height:42px;border:1px solid #b99ac7;border-radius:50%;display:grid;place-items:center;font:23px 'Noto Serif Devanagari';color:#e7d7ec}.brand b{font:16px 'Playfair Display';letter-spacing:1.3px}.brand small{display:block;color:#b69ac2;font-size:8px;letter-spacing:3px;margin-top:5px}.side-label{font-size:9px;letter-spacing:2px;color:#927f99;margin:22px 8px 10px}.navitem{display:block;padding:13px 12px;color:#c9bdce;font-size:12px;border-radius:8px}.navitem.active{background:#ffffff12;color:#fff;border:1px solid #c5a6d32b}.sidebottom{margin-top:auto;border-top:1px solid #ffffff18;padding-top:20px;color:#9f91a6;font-size:10px;line-height:1.8}.main{padding:30px clamp(18px,4vw,58px) 50px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:20px;gap:14px}.crumb{font-size:10px;color:#c4b4ca;letter-spacing:1.8px}.top a{font-size:11px;color:#d6c1df}.welcome{padding:38px 0 25px}.over{color:#c7a8d2;font-size:10px;letter-spacing:3px;text-transform:uppercase}.welcome h1{font:clamp(32px,5vw,48px)/1.12 'Playfair Display';font-weight:500;margin:12px 0}.welcome p{color:#c2b5c8;font-size:13px;line-height:1.8;max-width:600px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:8px 0 22px}.stat{padding:18px;background:#ffffff08;border:1px solid #ffffff17;border-radius:10px}.stat small{font-size:9px;letter-spacing:1.4px;color:#ad9bb6;text-transform:uppercase}.stat strong{display:block;font:30px 'Playfair Display';font-weight:500;margin-top:10px}.content{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(320px,1.2fr);gap:16px;align-items:start}.panel{background:var(--panel);color:var(--ink);border-radius:12px;padding:23px}.panel h2{font:23px 'Playfair Display';font-weight:500;margin:0 0 7px}.panel p{font-size:11px;color:#827786;line-height:1.7}.fieldlabel{display:block;font-size:9px;letter-spacing:1.3px;color:#7f7185;margin:15px 0 6px}.field{width:100%;padding:12px;background:#fff;border:1px solid #e5dce7;border-radius:6px;color:#34283b;outline:none}.field:focus{border-color:#9c7cad}.fieldarea{min-height:145px;resize:vertical}.btn{border:0;border-radius:6px;padding:12px 16px;background:#49364f;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer}.btn.secondary{background:#eee6f0;color:#4b3852}.btn.danger{background:#f8e8e8;color:#8d3838}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.notice{font-size:11px;line-height:1.7;color:#8a7b8f;margin-top:12px;min-height:18px}.entry{padding:15px 0;border-bottom:1px solid #eee7ef}.entry:last-child{border:0}.entrytop{display:flex;justify-content:space-between;gap:12px;align-items:start}.entry h3{font:18px 'Playfair Display';margin:0 0 5px;color:#48364f}.entry p{white-space:pre-wrap;font-size:12px;line-height:1.7;color:#625969;margin:7px 0}.pill{font-size:9px;padding:5px 8px;border-radius:20px;background:#f1eaf3;color:#765d80;white-space:nowrap}.entryactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.entryactions button{padding:7px 10px;font-size:9px}.empty{padding:28px 10px;text-align:center;color:#877b8b;font-size:12px}.loginwrap{max-width:440px;margin:55px auto}.loginwrap .panel{padding:30px}.hidden{display:none!important}.foot{padding-top:26px;color:#897b91;font-size:10px;display:flex;justify-content:space-between;gap:12px}
 @media(max-width:850px){.content{grid-template-columns:1fr}.shell{grid-template-columns:190px 1fr}}
 @media(max-width:600px){.shell{grid-template-columns:1fr}.side{display:none}.main{padding:20px 15px 35px}.cards{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.top{align-items:flex-start}.foot{flex-direction:column}.loginwrap{margin:30px auto}}
+
+/* Creator Studio — polished private writing workspace */
+:root{--night:#211925;--panel:#fffdf9;--plum:#a98bb5;--muted:#b9adbf;--ink:#34283b;--line:#e8ddec}
+body{background:radial-gradient(ellipse at 70% 0%,#392a40 0%,#211925 48%);color:#fbf5fc}
+.side{background:rgba(25,19,30,.94);border-right-color:#ffffff14}
+.seal{background:linear-gradient(145deg,#493650,#2c2232);box-shadow:0 8px 22px #0003}
+.navitem{transition:background .2s,border-color .2s,transform .2s}
+.navitem:hover{background:#ffffff0c;transform:translateX(2px)}
+.navitem.active{background:linear-gradient(100deg,#ffffff14,#ffffff08);border-color:#b99ac744}
+.main{padding-top:34px}
+.top{border-bottom-color:#ffffff20}
+.welcome{padding:48px 0 28px}
+.welcome h1{letter-spacing:-1px}
+.cards{gap:16px}
+.stat{border-radius:14px;padding:21px;background:linear-gradient(145deg,#ffffff12,#ffffff06);border-color:#ffffff20;box-shadow:0 12px 28px #00000012}
+.stat strong{font-size:34px;color:#f7edf9}
+.content{gap:19px}
+.panel{border:1px solid #eee5ee;border-radius:16px;padding:26px;box-shadow:0 16px 42px rgba(0,0,0,.10)}
+.panel h2{color:#3d2d43}
+.field{border-radius:9px;background:#fffefa;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:#9c7cad;box-shadow:0 0 0 3px #9c7cad20}
+.btn{border-radius:8px;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #30203820}
+.entry{padding:18px 0;border-bottom-color:#eee7ef}
+.entry h3{font-size:19px}
+.entryactions button{border-radius:999px}
+.pill{font-weight:700;letter-spacing:.6px}
+.loginwrap{padding:0 16px}
+.loginwrap .panel{border-radius:18px;box-shadow:0 24px 70px #0004;padding:34px}
+.foot{color:#b4a5bb}
+@media(max-width:850px){.content{grid-template-columns:1fr}.cards{gap:10px}}
+@media(max-width:600px){.main{padding:18px 14px 30px}.welcome{padding:32px 0 22px}.panel{padding:21px}.loginwrap .panel{padding:26px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>

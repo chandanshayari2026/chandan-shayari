@@ -43,6 +43,23 @@ body{background:radial-gradient(ellipse at 70% 0%,#392a40 0%,#211925 48%);color:
 .foot{color:#b4a5bb}
 @media(max-width:850px){.content{grid-template-columns:1fr}.cards{gap:10px}}
 @media(max-width:600px){.main{padding:18px 14px 30px}.welcome{padding:32px 0 22px}.panel{padding:21px}.loginwrap .panel{padding:26px}}
+
+/* Creator Studio finishing touches */
+body{background-image:radial-gradient(ellipse at 82% 4%,#49364f 0,transparent 31%),radial-gradient(ellipse at 4% 90%,#35273b 0,transparent 35%)}
+.brand{position:relative}
+.brand:after{content:"";position:absolute;left:4px;bottom:19px;width:34px;height:1px;background:linear-gradient(90deg,#c9a9d1,transparent)}
+.welcome{position:relative}
+.welcome:after{content:"✧";position:absolute;right:4%;top:28px;font:76px Georgia;color:#d6bddf16}
+.welcome h1{max-width:760px}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #d6bddf20;border-radius:50%;right:-25px;bottom:-35px}
+.panel{position:relative;overflow:hidden}
+.panel h2{letter-spacing:-.3px}
+#editor:before{content:"✧";position:absolute;right:22px;top:15px;color:#9c7cad26;font-size:28px}
+#library:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#b99ac7,#49364f);opacity:.5}
+.entry{transition:padding .2s}
+.entry:hover{padding-left:7px}
+@media(max-width:600px){.welcome:after{right:2%;top:5px;font-size:48px}.stat:after{width:55px;height:55px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>

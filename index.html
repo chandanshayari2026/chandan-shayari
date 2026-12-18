@@ -159,6 +159,84 @@ footer{background:#f8f4fc;border-top:1px solid #e9e0f1;color:#776b83}
 @media(max-width:760px){.nav{height:74px}.hero{min-height:480px;padding:95px 0 70px}.hero h1{font-size:clamp(49px,11vw,70px);letter-spacing:-2px}.hero:before{left:0;top:12%;font-size:68px}.hero:after{right:0;font-size:68px}.section{padding-top:60px;padding-bottom:75px}.sectionhead h2{font-size:34px}.poem{padding:25px;min-height:225px}}
 @media(max-width:480px){.hero{min-height:430px;padding:82px 0 55px}.hero h1{font-size:49px}.hero .wrap:before{height:240px}.sectionhead h2{font-size:30px}.poem{border-radius:19px}}
 
+
+/* CHANDAN SHAYARI — complete visual direction: literary studio */
+:root{--bg:#f8f5f0;--paper:#fffdfa;--ink:#292331;--muted:#817987;--gold:#76528f;--gold2:#a78ab8;--line:#e8e0e8}
+html{background:var(--bg);scroll-padding-top:100px}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.topline{height:4px;background:linear-gradient(90deg,#2c2235,#8b6b9d 45%,#d7c4dc)}
+header{background:rgba(248,245,240,.92);border-bottom:1px solid #e7dfe6;box-shadow:none}
+.nav{height:84px}
+.brandmark{width:42px;height:42px;border-radius:50%;transform:none;background:#30253a;color:#f8f1e9;border:0;box-shadow:0 5px 15px #30253a25}
+.brandmark span{transform:none;color:#f8f1e9}
+.brandname{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:1.4px;color:#30253a}
+.brandname small{font-size:8px;letter-spacing:3.4px;color:#8a6b98}
+.navlinks{gap:28px}
+.navlinks a{color:#514858;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.btn{border-radius:2px;background:#392b43;border:1px solid #392b43;color:#fffaf4;padding:14px 22px;font-size:10px;letter-spacing:1.5px;box-shadow:none}
+.btn:hover{background:#6f4e80;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#392b43;border-color:#cdbed0}
+.hero{min-height:560px;display:flex;align-items:center;text-align:left;padding:80px 0;background:#302538;position:relative;overflow:hidden;color:#fffaf4}
+.hero:before{content:"";position:absolute;width:530px;height:530px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 38px #ffffff08,0 0 0 86px #ffffff06}
+.hero:after{content:"च";position:absolute;right:17%;top:50%;transform:translateY(-54%);font:clamp(210px,30vw,390px)/1 'Playfair Display',serif;color:#ffffff0d;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:min(1120px,88%)}
+.hero .eyebrow{color:#d4b8df;font-size:10px;letter-spacing:4px}
+.hero h1{font:clamp(48px,6.8vw,82px)/1.06 'Playfair Display',serif;letter-spacing:-1.8px;font-weight:500;max-width:720px;margin:24px 0}
+.hero h1 em{color:#d8bddf;background:none;-webkit-text-fill-color:initial;font-style:italic}
+.hero p{color:#d4cbd8;max-width:470px;font-size:14px;line-height:2;margin:0 0 28px}
+.hero .btn{background:#e9dce9;color:#35273c;border-color:#e9dce9}
+.hero .btn:hover{background:#fff}
+.ornament{justify-content:flex-start;color:#d9c2df;margin:34px 0 0}
+.ornament:before{width:50px;background:#bda4c6}
+.ornament:after{display:none}
+.section{padding:82px 0 100px}
+.sectionhead{align-items:end;margin-bottom:25px}
+.sectionhead .eyebrow{color:#8b6c98}
+.sectionhead h2{font:clamp(32px,4vw,45px)/1.15 'Playfair Display',serif;color:#302538;margin:10px 0}
+.sectionhead .muted{font-size:13px!important;color:#817987}
+#count{border:1px solid #ded2df;border-radius:30px;padding:9px 14px;color:#70527d}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto;align-items:center;gap:14px;margin:28px 0 34px}
+.search{min-height:48px;border:1px solid #e2d8e2;border-radius:2px;background:#fffdfa;padding:14px 17px;color:#302538;box-shadow:none}
+#filters{gap:7px!important}
+.chip{padding:10px 15px;border-radius:2px;background:transparent;border:1px solid #ded5df;color:#685d6d;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.chip.active,.chip:hover{background:#392b43;border-color:#392b43;color:#fff}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.poem{min-height:250px;padding:30px 27px 22px;border:1px solid #e8e0e8;border-radius:2px;background:#fffdfa;box-shadow:0 8px 24px #35273c09;transition:transform .25s,border-color .25s,box-shadow .25s}
+.poem:hover{transform:translateY(-4px);border-color:#c8b4d0;box-shadow:0 16px 32px #35273c12}
+.poem:before{content:"“";font:76px/.8 'Playfair Display',serif;color:#8b6c981f;right:18px;top:15px}
+.poem:after{display:none}
+.poem h3{font:23px 'Playfair Display',serif;color:#694b79;margin:0 0 16px}
+.poem p{font-size:13px;line-height:2.1;color:#554c5a}
+.poemfoot{border-color:#eee8ee;padding-top:15px}
+.tag{color:#896d94;font-size:9px;letter-spacing:1.5px}
+.iconbtn{border:1px solid #e5dce6;border-radius:2px;background:transparent;color:#67536e;padding:8px 10px;font-size:9px;letter-spacing:1px}
+.iconbtn:hover{background:#392b43;color:#fff;border-color:#392b43}
+.empty{padding:70px 20px;background:#fffdfa;border:1px solid #e8e0e8;border-radius:2px;color:#817987}
+.empty strong{font:27px 'Playfair Display',serif;color:#4a3853}
+.quote-band{padding:86px 0;background:#eee7ef;border:0}
+.quote-band:before,.quote-band:after{color:#987da3;opacity:.14}
+.quote-band p{font:clamp(24px,3.7vw,38px)/1.6 'Playfair Display',serif;color:#49364f;max-width:760px}
+.quote-band small{color:#85678f;letter-spacing:3px}
+.about{gap:80px}
+.about h2{font:clamp(34px,4vw,46px)/1.2 'Playfair Display',serif;color:#302538}
+.about p{font-size:14px;line-height:2;color:#766d7b}
+.aboutbox{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #e4d9e5;border-radius:2px;background:#eee7ef;box-shadow:none;padding:45px}
+.aboutbox:before{width:210px;height:210px;border-color:#d3c2d7}
+.aboutbox .big{font:86px 'Playfair Display',serif;color:#70527d}
+.aboutbox .eyebrow{color:#80618b;letter-spacing:3px}
+.aboutbox p{color:#75667b}
+footer{padding:30px 0;background:#302538;border:0;color:#d2c7d5}
+footer .foot span:last-child{color:#c5a9cf;letter-spacing:1.5px}
+.modal{background:#211827c9}
+.modalbox{border:1px solid #d9c9dc;border-radius:2px;background:#fffdfa;box-shadow:0 24px 70px #140e18a8}
+.modalbox h2{font:29px 'Playfair Display',serif;color:#302538}
+.field{border:1px solid #e4dbe5;border-radius:2px;background:#fff;color:#302538}
+.field:focus{border-color:#8b6c98}
+.adminbar{background:#eee7ef;border-color:#cbb8d1}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:before{right:-5%}.hero:after{right:5%}}
+@media(max-width:600px){.nav{height:72px}.navlinks{gap:10px}.navlinks a{display:none}.nav .btn{padding:11px 13px;font-size:9px}.hero{min-height:510px;padding:78px 0}.hero:before{width:340px;height:340px;right:-35%;opacity:.7}.hero:after{right:-3%;font-size:230px}.hero h1{font-size:clamp(47px,12vw,64px)}.hero p{max-width:330px}.section{padding:62px 0 72px}.sectionhead{align-items:start;flex-direction:column}.sectionhead h2{font-size:34px}.toolbar{margin:22px 0 26px}.grid{grid-template-columns:1fr;gap:14px}.poem{min-height:215px;padding:26px 23px 20px}.quote-band{padding:65px 0}.about{gap:30px}.aboutbox{min-height:250px}.foot{flex-direction:column;gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>

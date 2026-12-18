@@ -277,7 +277,7 @@ footer{background:#302438}
 <a class="brand" href="#"><div class="brandmark"><span>च</span></div><div class="brandname">CHANDAN SHAYARI<small>DIL SE LIKHE ALFAAZ</small></div></a>
 <nav class="navlinks"><a href="#shayari">Shayari</a><a href="#about">Hamare Baare Mein</a><a class="btn ghost" href="./admin.html" style="text-decoration:none">CREATOR PORTAL ↗</a></nav>
 </div></header>
-<div class="adminbar" id="adminbar"><div class="wrap adminrow"><span><span class="status">● ADMIN MODE</span> &nbsp; Apni shayari manage karein</span><div class="admin-tools"><button class="btn" id="addOpen">＋ NAYI SHAYARI</button><button class="btn ghost" id="logout">LOG OUT</button></div></div></div>
+</div>
 <main>
 <section class="hero"><div class="wrap"><div class="eyebrow">Dil ki baat, alfaazon ke saath</div><h1>Jo dil keh na paaye,<br><em>woh alfaaz ban jaayein.</em></h1><p>Har ehsaas ki apni ek kahaani hoti hai. Yahan milegi woh shayari, jo seedha dil ko chhoo jaaye.</p><button class="btn" onclick="document.querySelector('#shayari').scrollIntoView({behavior:'smooth'})">SHAYARI PADHEIN &nbsp; ↓</button><div class="ornament">✦</div></div></section>
 <section class="section wrap" id="shayari"><div class="sectionhead"><div><div class="eyebrow">Hamari Mehfil</div><h2>Dil se nikle alfaaz</h2><div class="muted" style="font-size:12px">Har lafz mein ek ehsaas, har shayari mein ek kahaani.</div></div><span class="muted" id="count" style="font-size:11px">0 shayari</span></div>
@@ -288,26 +288,42 @@ footer{background:#302438}
 <section class="section wrap" id="about"><div class="about"><div><div class="eyebrow">Chand Alfaaz Hamare</div><h2>Har dil ki ek kahaani hai.</h2><p>Chandan Shayari ek aisi jagah hai, jahan dil ke jazbaat ko alfaaz milte hain. Pyaar ho, dard ho, dosti ya zindagi — har ehsaas ko yahan apni jagah milti hai.</p><p class="muted">Ek chhoti si mehfil, un sabke liye jo lafzon mein apna dil dhoondhte hain.</p></div><div class="aboutbox"><div class="big">च</div><div class="eyebrow">CHANDAN SHAYARI</div><p>Dil se likha.<br>Aapke naam.</p></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> CHANDAN SHAYARI. Saare haq surakshit hain.</span><span>DIL SE · AAPKE LIYE ♥</span></div></footer>
-<div class="modal" id="loginModal"><div class="modalbox"><h2>Admin Login</h2><p class="notice">Apne admin account se sign in karein.</p><label class="fieldlabel">Email</label><input class="field" id="email" type="email" autocomplete="username" placeholder="Admin email daalein"><label class="fieldlabel">Password</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password daalein"><div class="modalactions"><button class="btn" id="login">LOGIN KAREIN</button><button class="btn ghost" data-close>CANCEL</button></div><p class="notice" id="loginMsg">Appwrite login connect hone ke baad admin access shuru hoga.</p></div></div>
-<div class="modal" id="editorModal"><div class="modalbox"><h2 id="editorTitle">Nayi Shayari Likhein</h2><label class="fieldlabel">Title</label><input class="field" id="poemTitle" maxlength="100" placeholder="Ek khoobsurat title likhein"><label class="fieldlabel">Category</label><select class="field" id="poemCategory"><option>Love</option><option>Sad</option><option>Life</option><option>Friendship</option><option>Motivation</option><option>Other</option></select><label class="fieldlabel">Shayari</label><textarea class="field fieldarea" id="poemText" maxlength="3000" placeholder="Apne dil ke alfaaz yahan likhein..."></textarea><label class="fieldlabel">Status</label><select class="field" id="poemStatus"><option value="draft">Baad mein publish karein</option><option value="published">Abhi publish karein</option></select><div class="modalactions"><button class="btn" id="savePoem">SHAYARI SAVE KAREIN</button><button class="btn ghost" data-close>CANCEL</button></div><p class="notice" id="editorMsg">Appwrite database connect hone ke baad shayari save hogi.</p></div></div>
-<script>
-/* Appwrite SDK connection is configured in appwrite.js. Authentication and database operations are the next integration step. */
-let supabaseClient = null, poems = [], activeCategory = 'All', editingId = null, isAdmin = false;
+
+<script type="module">
+import { tablesDB, DATABASE_ID, TABLE_ID, Query } from "./appwrite.js";
 const $ = id => document.getElementById(id);
-$('year').textContent = new Date().getFullYear();
-function modal(id,open=true){$(id).classList.toggle('show',open)}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{modal('loginModal',false);modal('editorModal',false)}));
-$('adminOpen').onclick=()=>modal('loginModal');
-$('addOpen').onclick=()=>{editingId=null;$('editorTitle').textContent='Nayi Shayari Likhein';$('poemTitle').value='';$('poemText').value='';$('poemStatus').value='draft';modal('editorModal')};
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('search').addEventListener('input',render);
-function render(){const q=$('search').value.trim().toLowerCase();const shown=poems.filter(p=>(activeCategory==='All'||p.category===activeCategory)&&(!q||((p.title||'')+' '+(p.content||'')).toLowerCase().includes(q)));$('count').textContent=shown.length+' shayari';const root=$('poems');if(!shown.length){root.innerHTML='<div class="empty"><strong>Yahan abhi yeh shayari nahi mili.</strong>Kuch aur search karke dekhein.</div>';return}root.innerHTML='';shown.forEach(p=>{const card=document.createElement('article');card.className='poem';const h=document.createElement('h3');h.textContent=p.title;const body=document.createElement('p');body.textContent=p.content;const foot=document.createElement('div');foot.className='poemfoot';const tag=document.createElement('span');tag.className='tag';tag.textContent=({Love:'Pyaar',Sad:'Dard',Life:'Zindagi',Friendship:'Dosti',Motivation:'Hausla',Other:'Aur'}[p.category]||p.category);const acts=document.createElement('div');acts.className='actions';const copy=document.createElement('button');copy.className='iconbtn';copy.textContent='COPY';copy.onclick=()=>navigator.clipboard.writeText(p.title+'\n\n'+p.content).then(()=>{copy.textContent='COPIED';setTimeout(()=>copy.textContent='COPY',1200)});const share=document.createElement('button');share.className='iconbtn';share.textContent='SHARE';share.onclick=()=>{if(navigator.share)navigator.share({title:p.title,text:p.content});else navigator.clipboard.writeText(p.content)};acts.append(copy,share);if(isAdmin){const edit=document.createElement('button');edit.className='iconbtn';edit.textContent='EDIT';edit.onclick=()=>editPoem(p);acts.append(edit)}foot.append(tag,acts);card.append(h,body,foot);root.append(card)})}
-function editPoem(p){editingId=p.id;$('editorTitle').textContent='Shayari Edit Karein';$('poemTitle').value=p.title;$('poemText').value=p.content;$('poemCategory').value=p.category;$('poemStatus').value=p.status;modal('editorModal')}
-$('login').onclick=async()=>{if(!supabaseClient){$('loginMsg').textContent='Appwrite login abhi connect nahi hua hai.';return}const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}const role=data.user?.app_metadata?.role;if(role!=='admin'){await supabaseClient.auth.signOut();$('loginMsg').textContent='Yeh account admin ke liye authorised nahi hai.';return}isAdmin=true;$('adminbar').classList.add('show');modal('loginModal',false);await loadPoems()};
-$('logout').onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();isAdmin=false;$('adminbar').classList.remove('show');await loadPoems()};
-$('savePoem').onclick=async()=>{$('editorMsg').textContent='Appwrite database abhi connect nahi hua hai.'};
-async function loadPoems(){if(!supabaseClient){poems=[];render();return}const query=supabaseClient.from('shayari').select('id,title,content,category,status').order('created_at',{ascending:false});const {data,error}=isAdmin?await query:await supabaseClient.from('shayari').select('id,title,content,category,status').eq('status','published').order('created_at',{ascending:false});if(error){console.error(error);return}poems=data||[];render()}
-render();
+let poems = [], activeCategory = "All";
+$("year").textContent = new Date().getFullYear();
+$("filters").addEventListener("click", event => {
+  const button=event.target.closest("[data-cat]"); if(!button)return;
+  activeCategory=button.dataset.cat;
+  document.querySelectorAll(".chip").forEach(item=>item.classList.toggle("active",item===button));
+  render();
+});
+$("search").addEventListener("input",render);
+function render() {
+  const term=$("search").value.trim().toLowerCase();
+  const shown=poems.filter(poem=>(activeCategory==="All"||poem.category===activeCategory)&&(!term||((poem.title||"")+" "+(poem.content||"")).toLowerCase().includes(term)));
+  $("count").textContent=shown.length+" shayari";
+  const root=$("poems");root.replaceChildren();
+  if(!shown.length){const empty=document.createElement("div");empty.className="empty";const strong=document.createElement("strong");strong.textContent=poems.length?"Yahan abhi yeh shayari nahi mili.":"Yeh mehfil pehli shayari ka intezaar kar rahi hai.";empty.append(strong,document.createTextNode(poems.length?"Kuch aur search karke dekhein.":"Jab creator shayari publish karega, woh yahan nazar aayegi."));root.append(empty);return;}
+  shown.forEach(poem=>{
+    const card=document.createElement("article");card.className="poem";
+    const title=document.createElement("h3");title.textContent=poem.title||"";
+    const content=document.createElement("p");content.textContent=poem.content||"";
+    const footer=document.createElement("div");footer.className="poemfoot";
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=({Love:"Pyaar",Sad:"Dard",Life:"Zindagi",Friendship:"Dosti",Motivation:"Hausla",Other:"Aur"}[poem.category]||poem.category||"");
+    const actions=document.createElement("div");actions.className="actions";
+    const copy=document.createElement("button");copy.className="iconbtn";copy.textContent="COPY";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText((poem.title||"")+"\n\n"+(poem.content||""));copy.textContent="COPIED";setTimeout(()=>copy.textContent="COPY",1200);}catch{copy.textContent="COPY FAILED";}});
+    const share=document.createElement("button");share.className="iconbtn";share.textContent="SHARE";share.addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:poem.title,text:poem.content});else await navigator.clipboard.writeText(poem.content);}catch{}});
+    actions.append(copy,share);footer.append(tag,actions);card.append(title,content,footer);root.append(card);
+  });
+}
+async function loadPublished() {
+  try { const result=await tablesDB.listRows({databaseId:DATABASE_ID,tableId:TABLE_ID,queries:[Query.equal("status",["published"]),Query.orderDesc("$createdAt"),Query.limit(100)]});poems=result.rows||[];render(); }
+  catch(error){const root=$("poems");root.innerHTML='<div class="empty"><strong>Shayari abhi load nahi ho paayi.</strong>Website owner Appwrite connection aur public read permissions check kar raha hai.</div>';console.error("Public Shayari load failed:",error);}
+}
+render();loadPublished();
 </script>
-<script type="module" src="./appwrite.js"></script>
+
 </body></html>

@@ -51,4 +51,5 @@ $('savePoem').onclick=async()=>{$('editorMsg').textContent='Appwrite TablesDB st
 async function loadPoems(){if(!supabaseClient){poems=[];render();return}const query=supabaseClient.from('shayari').select('id,title,content,category,status').order('created_at',{ascending:false});const {data,error}=isAdmin?await query:await supabaseClient.from('shayari').select('id,title,content,category,status').eq('status','published').order('created_at',{ascending:false});if(error){console.error(error);return}poems=data||[];render()}
 render();
 </script>
+<script type="module" src="./appwrite.js"></script>
 </body></html>

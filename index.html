@@ -449,6 +449,7 @@ footer{background:#38242e;color:#e7d5d9}
 .aboutbox:after{content:"✳";position:absolute;right:10%;top:8%;font:54px Georgia,serif;color:#f3cbd0;opacity:.35}
 @media(max-width:760px){.hero .wrap:after{right:0;bottom:1%;font-size:24px}.sectionhead:after{margin-top:10px}.quote-band:before{left:2%;top:1%;font-size:48px}.quote-band:after{right:3%;font-size:48px}}
 
+.poem-photo{display:block;width:100%;max-height:310px;object-fit:cover;border-radius:14px 4px 14px 4px;margin:0 0 20px;border:1px solid #e7cfd5}.poem-has-background{isolation:isolate;position:relative;overflow:hidden}.poem-photo-bg{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;border:0;border-radius:inherit;opacity:.18;z-index:-1}.poem-has-background h3,.poem-has-background p,.poem-has-background .poemfoot{position:relative;text-shadow:0 1px 8px #fffaf7aa}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 </head>
@@ -471,7 +472,7 @@ footer{background:#38242e;color:#e7d5d9}
 <footer><div class="wrap foot"><span>© <span id="year"></span> CHANDAN SHAYARI. Saare haq surakshit hain.</span><span>DIL SE · AAPKE LIYE ♥</span></div></footer>
 
 <script type="module">
-import { tablesDB, DATABASE_ID, TABLE_ID, Query } from "./appwrite.js";
+import { tablesDB, storage, DATABASE_ID, TABLE_ID, BUCKET_ID, Query } from "./appwrite.js";
 const $ = id => document.getElementById(id);
 let poems = [], activeCategory = "All";
 $("year").textContent = new Date().getFullYear();
@@ -490,6 +491,7 @@ function render() {
   if(!shown.length){const empty=document.createElement("div");empty.className="empty";const strong=document.createElement("strong");strong.textContent=poems.length?"Yahan abhi yeh shayari nahi mili.":"Yeh mehfil pehli shayari ka intezaar kar rahi hai.";empty.append(strong,document.createTextNode(poems.length?"Kuch aur search karke dekhein.":"Jab creator shayari publish karega, woh yahan nazar aayegi."));root.append(empty);return;}
   shown.forEach(poem=>{
     const card=document.createElement("article");card.className="poem";
+    if(poem.imageId){const photo=document.createElement("img");photo.className=poem.imageStyle==="background"?"poem-photo poem-photo-bg":"poem-photo";photo.src=storage.getFileView({bucketId:BUCKET_ID,fileId:poem.imageId});photo.alt="";photo.loading="lazy";card.append(photo);}
     const title=document.createElement("h3");title.textContent=poem.title||"";
     const content=document.createElement("p");content.textContent=poem.content||"";
     const footer=document.createElement("div");footer.className="poemfoot";
@@ -497,7 +499,7 @@ function render() {
     const actions=document.createElement("div");actions.className="actions";
     const copy=document.createElement("button");copy.className="iconbtn";copy.textContent="COPY";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText((poem.title||"")+"\n\n"+(poem.content||""));copy.textContent="COPIED";setTimeout(()=>copy.textContent="COPY",1200);}catch{copy.textContent="COPY FAILED";}});
     const share=document.createElement("button");share.className="iconbtn";share.textContent="SHARE";share.addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:poem.title,text:poem.content});else await navigator.clipboard.writeText(poem.content);}catch{}});
-    actions.append(copy,share);footer.append(tag,actions);card.append(title,content,footer);root.append(card);
+    actions.append(copy,share);footer.append(tag,actions);card.append(title,content,footer);if(poem.imageId&&poem.imageStyle==="background")card.classList.add("poem-has-background");root.append(card);
   });
 }
 async function loadPublished() {

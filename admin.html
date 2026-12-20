@@ -224,7 +224,7 @@ body{background:#38242e;color:#fff6f2;background-image:radial-gradient(ellipse a
 import { account, tablesDB, storage, DATABASE_ID, TABLE_ID, BUCKET_ID, ADMIN_USER_ID, Query, ID, Permission, Role } from "./appwrite.js";
 const $ = id => document.getElementById(id);
 let currentUser = null, rows = [], editingId = null;
-const ownPermissions = () => [Permission.create(Role.user(ADMIN_USER_ID)), Permission.read(Role.user(ADMIN_USER_ID)), Permission.update(Role.user(ADMIN_USER_ID)), Permission.delete(Role.user(ADMIN_USER_ID))];
+const ownPermissions = () => [Permission.read(Role.user(ADMIN_USER_ID)), Permission.update(Role.user(ADMIN_USER_ID)), Permission.delete(Role.user(ADMIN_USER_ID))];
 const filePermissions = status => status === "published" ? [Permission.read(Role.any()), ...ownPermissions()] : ownPermissions();
 let editingImageId = null;
 function imageUrl(fileId){return fileId?storage.getFileView({bucketId:BUCKET_ID,fileId}):"";}
